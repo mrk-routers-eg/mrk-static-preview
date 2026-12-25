@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<base href="https://mrk-routers-eg.github.io/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MRK — لوحة المتابعة (معاينة)</title>
+<style>
+:root{--bg:#04141f;--card:#0a2433;--line:#17475c;--txt:#e8f6fb;--dim:#8fb3c2;--cyan:#35d6ff;--cyan-ink:#03212e;--wa:#25d366;--field:#0c3142;--feat:#d3ecf5;--amber:#ffb020;--bad:#ff7b7b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:21px;margin:6px 0 2px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 16px}
+.tab{flex:1;background:var(--card);border:1px solid var(--line);color:var(--dim);font-family:inherit;font-size:14px;font-weight:800;border-radius:12px;padding:11px;cursor:pointer}
+.tab.on{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-ink)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tile b{display:block;font-size:22px;color:var(--cyan)}
+.tile span{font-size:12px;color:var(--dim)}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+.ord.ok{border-color:var(--wa)}
+.ord.bad{border-color:var(--bad)}
+.ord .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ord .id{font-weight:900;direction:ltr;color:var(--cyan);font-size:15px}
+.chip{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:rgba(53,214,255,.12);border:1px solid rgba(53,214,255,.4);color:var(--cyan)}
+.chip.warn{background:rgba(255,176,32,.14);border-color:var(--amber);color:var(--amber)}
+.chip.ok{background:rgba(37,211,102,.14);border-color:var(--wa);color:var(--wa)}
+.chip.bad{background:rgba(255,123,123,.14);border-color:var(--bad);color:var(--bad)}
+.ord .nm{font-size:15px;font-weight:800}
+.ord .meta{font-size:12.5px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.cell{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cell span{display:block;font-size:11.5px;color:var(--dim)}
+.cell b{font-size:14.5px;direction:ltr;unicode-bidi:embed}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts button{flex:1;border:0;border-radius:11px;padding:10px;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer}
+.mt{background:var(--wa);color:#04230f}
+.no{background:transparent;border:1px solid var(--line)!important;color:var(--dim)}
+.done-msg{margin-top:10px;font-size:13px;font-weight:800;color:var(--wa)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.srow.last{border-color:var(--amber);box-shadow:0 0 0 1px rgba(255,176,32,.35) inset}
+.srow .nm{font-size:14.5px;font-weight:800}
+.srow .pr{font-size:12.5px;color:var(--dim)}
+.pill{font-size:12.5px;font-weight:900;border-radius:999px;padding:4px 12px;background:var(--field);border:1px solid var(--line);color:var(--txt);white-space:nowrap}
+.pill.last{background:var(--amber);border-color:var(--amber);color:#2a1a00}
+.pill.zero{background:rgba(255,123,123,.15);border-color:var(--bad);color:var(--bad)}
+.btn2{background:var(--field);border:1px solid var(--cyan);color:var(--cyan);border-radius:12px;padding:11px 16px;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;margin-top:6px}
+.note{background:var(--field);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--dim);margin:0 0 14px}
+.toast{position:fixed;bottom:18px;right:50%;transform:translate(50%,80px);background:var(--wa);color:#04230f;font-weight:900;font-size:13.5px;border-radius:999px;padding:10px 20px;transition:transform .25s;z-index:50}
+.toast.show{transform:translate(50%,0)}
+@media(max-width:520px){.tiles{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style>
+<script src="/mrk-static-preview/store-preview/data.js"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>MRK — لوحة المتابعة</h1>
+<p class="sub">نسخة معاينة · بيانات تجريبية · مش متوصلة بالشيت الحقيقي</p>
+
+<div class="tabs">
+<button class="tab on" id="t1" type="button">تسوية التحويلات</button>
+<button class="tab" id="t2" type="button">تنبيهات المخزون</button>
+</div>
+
+<div id="view1">
+<div class="tiles">
+<div class="tile"><b id="k1">0</b><span>أوردرات مستنية مراجعة</span></div>
+<div class="tile"><b id="k2">0</b><span>إجمالي المطلوب تحصيله (جنيه)</span></div>
+<div class="tile"><b id="k3">0</b><span>اتطابقوا النهاردة</span></div>
+</div>
+<div class="note">الهدف: بدل ما تراجع التحويلات في المحفظة والشيت واحد واحد، كل أوردر هنا جنبه المبلغ المطلوب والرقم اللي حوّل منه — تدوس «مطابق» فيتحدّث حالته.</div>
+<div id="orders"></div>
+</div>
+
+<div id="view2" style="display:none">
+<div class="tiles">
+<div class="tile"><b id="s1">0</b><span>موديل مخزونه ≤ <span id="sl">2</span></span></div>
+<div class="tile"><b id="s2">0</b><span>آخر قطعة</span></div>
+<div class="tile"><b id="s3">0</b><span>نفذت</span></div>
+</div>
+<button class="btn2" id="copyAlert" type="button">انسخ تنبيه لسلمى وعمر</button>
+<div id="stock" style="margin-top:12px"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* بيانات تجريبية للتسوية — في النسخة الحقيقية بتيجي من شيت الأوردرات */
+var DEMO_ORDERS=[
+{id:"MRK-1006",name:"محمود عبد الرحمن",phone:"01012345678",date:"25 ديسمبر 11:40 م",due:875,sender:"01098765432",status:"تحت المراجعة",ship:"مكتب البريد · الفيوم"},
+{id:"MRK-1007",name:"سارة إبراهيم",phone:"01122334455",date:"25 ديسمبر 10:15 م",due:1000,sender:"01122334455",status:"تحت المراجعة",ship:"للباب · الجيزة"},
+{id:"MRK-1008",name:"أحمد فتحي",phone:"01233445566",date:"25 ديسمبر 8:05 م",due:825,sender:"01233445566",status:"تحت المراجعة",ship:"مكتب البريد · أسيوط"},
+{id:"MRK-1005",name:"كريم صابر",phone:"01055667788",date:"22 ديسمبر 1:18 م",due:1025,sender:"01055667788",status:"تم الشحن في انتظار الاستلام",ship:"مكتب البريد · قنا"}
+];
+var state={};
+function money(n){return n.toLocaleString("en-US")}
+function chipFor(s){
+ if(/تحت المراجعة/.test(s))return '<span class="chip warn">مستني مراجعة</span>';
+ if(/تم الاستلام|تم التسليم/.test(s))return '<span class="chip ok">اتسلّم</span>';
+ if(/شحن|النقل/.test(s))return '<span class="chip">اتشحن</span>';
+ return '<span class="chip">'+s+'</span>';
+}
+function renderOrders(){
+ var h="",pending=0,total=0,okc=0;
+ DEMO_ORDERS.forEach(function(o,i){
+  var st=state[o.id]||"";
+  if(!st&&/تحت المراجعة/.test(o.status)){pending++;total+=o.due}
+  if(st==="ok")okc++;
+  h+='<div class="ord '+(st==="ok"?"ok":(st==="no"?"bad":""))+'">'
+   +'<div class="top"><span class="id">'+o.id+'</span>'+(st==="ok"?'<span class="chip ok">اتطابق ✓</span>':(st==="no"?'<span class="chip bad">فيه مشكلة</span>':chipFor(o.status)))+'</div>'
+   +'<div class="nm">'+o.name+'</div><div class="meta">'+o.phone+' · '+o.date+'</div>'
+   +'<div class="grid">'
+   +'<div class="cell"><span>المطلوب تحصيله</span><b>'+money(o.due)+' جنيه</b></div>'
+   +'<div class="cell"><span>الرقم اللي حوّل منه</span><b>'+o.sender+'</b></div>'
+   +'<div class="cell"><span>الشحن</span><b style="direction:rtl">'+o.ship+'</b></div>'
+   +'<div class="cell"><span>سكرين التحويل</span><b style="direction:rtl"><a href="#" style="color:var(--cyan)">افتح الصورة</a></b></div>'
+   +'</div>'
+   +(st?'<div class="done-msg">'+(st==="ok"?"اتعلّم كمطابق — في النسخة الحقيقية الحالة بتتغير في الشيت":"معلّم إن فيه مشكلة — هيظهر في قائمة المتابعة")+'</div>':'<div class="acts"><button class="mt" data-ok="'+o.id+'">مطابق</button><button class="no" data-no="'+o.id+'">فيه مشكلة</button></div>')
+   +'</div>';
+ });
+ document.getElementById("orders").innerHTML=h;
+ document.getElementById("k1").textContent=pending;
+ document.getElementById("k2").textContent=money(total);
+ document.getElementById("k3").textContent=okc;
+ var a=document.querySelectorAll("[data-ok]"),b=document.querySelectorAll("[data-no]");
+ for(var i=0;i<a.length;i++)a[i].addEventListener("click",function(){state[this.getAttribute("data-ok")]="ok";renderOrders();toast("اتطابق ✓")});
+ for(var j=0;j<b.length;j++)b[j].addEventListener("click",function(){state[this.getAttribute("data-no")]="no";renderOrders();toast("اتعلّم إن فيه مشكلة")});
+}
+function renderStock(){
+ var list=[];
+ for(var i=0;i<PRODUCTS.length;i++){var p=PRODUCTS[i];if(p.soon||p.hide)continue;if(typeof p.stock!=="number"&&!p.soldout)continue;list.push(p)}
+ list.sort(function(a,b){return a.stock-b.stock});
+ var h="",low=0,last=0,zero=0;
+ list.forEach(function(p){
+  var q=(typeof p.stock==="number")?p.stock:0;
+  if(q===0)zero++;
+  if(q<=LOW_STOCK_AT)low++;
+  if(q===1)last++;
+  if(q>LOW_STOCK_AT)return;
+  var cls=q===0?"zero":(q===1?"last":"");
+  h+='<div class="srow '+(q===1?"last":"")+'"><div><div class="nm">'+p.name+'</div><div class="pr">'+money(p.price)+' جنيه</div></div>'
+   +'<span class="pill '+cls+'">'+(q===0?"نفذت":(q===1?"آخر قطعة":"فاضل "+q+" قطع"))+'</span></div>';
+ });
+ document.getElementById("stock").innerHTML=h;
+ document.getElementById("s1").textContent=low;
+ document.getElementById("s2").textContent=last;
+ document.getElementById("s3").textContent=zero;
+ document.getElementById("sl").textContent=LOW_STOCK_AT;
+}
+function alertText(){
+ var lines=["تنبيه مخزون MRK:"];
+ for(var i=0;i<PRODUCTS.length;i++){var p=PRODUCTS[i];if(p.soon||p.hide||typeof p.stock!=="number")continue;if(p.stock<=LOW_STOCK_AT)lines.push("• "+p.name+" — "+(p.stock===0?"نفذت":"فاضل "+p.stock))}
+ return lines.join("\n");
+}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(e._h);e._h=setTimeout(function(){e.classList.remove("show")},1600)}
+document.getElementById("copyAlert").addEventListener("click",function(){
+ var t=alertText(),b=this;
+ function ok(){b.textContent="اتنسخ ✓";setTimeout(function(){b.textContent="انسخ تنبيه لسلمى وعمر"},1600)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,ok)}else{ok()}
+});
+function showTab(n){
+ document.getElementById("t1").classList.toggle("on",n===1);
+ document.getElementById("t2").classList.toggle("on",n===2);
+ document.getElementById("view1").style.display=n===1?"":"none";
+ document.getElementById("view2").style.display=n===2?"":"none";
+}
+document.getElementById("t1").addEventListener("click",function(){showTab(1)});
+document.getElementById("t2").addEventListener("click",function(){showTab(2)});
+renderOrders();renderStock();
+if(location.search.indexOf("tab=stock")>-1)showTab(2);
+</script>
+</body>
+</html>

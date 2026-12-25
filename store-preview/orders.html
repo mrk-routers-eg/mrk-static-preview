@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04141f">
+<title>MRK أوردرات</title>
+<link rel="manifest" href="/mrk-static-preview/store-preview/manifest-orders.webmanifest">
+<link rel="apple-touch-icon" href="/mrk-static-preview/store-preview/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MRK أوردرات">
+<style>
+:root{--bg:#04141f;--card:#0a2433;--line:#17475c;--txt:#e8f6fb;--dim:#8fb3c2;--cyan:#35d6ff;--cyan-ink:#03212e;--wa:#25d366;--field:#0c3142;--feat:#d3ecf5;--amber:#ffb020;--bad:#ff7b7b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;padding-bottom:76px}
+.top{position:sticky;top:0;z-index:10;background:rgba(4,20,31,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 16px}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:18px;margin:0}
+.bell{background:var(--field);border:1px solid var(--line);color:var(--cyan);border-radius:12px;padding:8px 12px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.bell.on{border-color:var(--wa);color:var(--wa)}
+.sub{font-size:11.5px;color:var(--dim);margin:2px 0 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:var(--card);border:1px solid var(--line);color:var(--dim);font-family:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer}
+.tab.on{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-ink)}
+.list{padding:12px 16px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin:0 0 11px}
+.ord .r1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.id{font-weight:900;color:var(--cyan);direction:ltr;font-size:14.5px}
+.chip{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:rgba(53,214,255,.12);border:1px solid rgba(53,214,255,.4);color:var(--cyan)}
+.chip.warn{background:rgba(255,176,32,.14);border-color:var(--amber);color:var(--amber)}
+.chip.ok{background:rgba(37,211,102,.14);border-color:var(--wa);color:var(--wa)}
+.nm{font-size:14.5px;font-weight:800;margin-top:6px}
+.meta{font-size:12px;color:var(--dim)}
+.amt{font-size:16px;font-weight:900;color:var(--txt);direction:ltr;margin-top:4px}
+.acts{display:flex;gap:7px;margin-top:9px}
+.acts button{flex:1;border:0;border-radius:10px;padding:9px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.go{background:var(--wa);color:#04230f}
+.alt{background:transparent;border:1px solid var(--line)!important;color:var(--dim)}
+.nav{position:fixed;bottom:0;right:0;left:0;background:rgba(4,20,31,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav a{flex:1;text-align:center;text-decoration:none;color:var(--dim);font-size:11.5px;font-weight:800;padding:6px 0}
+.nav a.on{color:var(--cyan)}
+.nav a svg{display:block;margin:0 auto 2px}
+.note{background:var(--field);border:1px dashed var(--line);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--dim);margin:0 16px 12px}
+.toast{position:fixed;bottom:86px;right:50%;transform:translate(50%,120px);opacity:0;background:var(--wa);color:#04230f;font-weight:900;font-size:13px;border-radius:999px;padding:9px 18px;transition:transform .25s;z-index:40;white-space:nowrap}
+.toast.show{transform:translate(50%,0);opacity:1}
+</style>
+<script src="/mrk-static-preview/store-preview/data.js"></script>
+</head>
+<body>
+<div class="top">
+<div class="row">
+<div><h1>MRK أوردرات</h1><p class="sub">معاينة · بيانات تجريبية</p></div>
+<button class="bell" id="bell" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;margin-inline-end:4px"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>شغّل التنبيهات</button>
+</div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="list" id="list"></div>
+<p class="note">شاشة مختصرة للموبايل: الأوردر الجديد يظهر فوق، وتقدر تأكد الدفع أو تسجّل الشحن من هنا. في النسخة الحقيقية البيانات بتيجي من شيت الأوردرات.</p>
+<nav class="nav">
+<a href="#" class="on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>الأوردرات</a>
+<a href="admin.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>التسوية</a>
+<a href="index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 12h-15L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>المتجر</a>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+var ORDERS=[
+{id:"MRK-1008",name:"أحمد فتحي",amt:825,gov:"أسيوط",t:"8:05 م",st:"new"},
+{id:"MRK-1007",name:"سارة إبراهيم",amt:1000,gov:"الجيزة",t:"10:15 م",st:"review"},
+{id:"MRK-1006",name:"محمود عبد الرحمن",amt:875,gov:"الفيوم",t:"11:40 م",st:"review"},
+{id:"MRK-1005",name:"كريم صابر",amt:1025,gov:"قنا",t:"22 ديسمبر",st:"shipped"},
+{id:"MRK-1004",name:"عبد العليم عبد الله",amt:1000,gov:"الفيوم",t:"13 ديسمبر",st:"done"}
+];
+var TABS=[{k:"new",t:"جديد"},{k:"review",t:"تحت المراجعة"},{k:"shipped",t:"اتشحن"},{k:"all",t:"الكل"}];
+var cur="new";
+function chip(st){
+ if(st==="new")return '<span class="chip warn">جديد</span>';
+ if(st==="review")return '<span class="chip warn">تحت المراجعة</span>';
+ if(st==="shipped")return '<span class="chip">اتشحن</span>';
+ return '<span class="chip ok">اتسلّم</span>';
+}
+function render(){
+ var h="";
+ TABS.forEach(function(t){h+='<button class="tab'+(t.k===cur?" on":"")+'" data-tab="'+t.k+'" type="button">'+t.t+'</button>'});
+ document.getElementById("tabs").innerHTML=h;
+ var l="";
+ ORDERS.forEach(function(o){
+  if(cur!=="all"&&o.st!==cur)return;
+  var acts="";
+  if(o.st==="new")acts='<div class="acts"><button class="go" data-go="'+o.id+'">أكدت الدفع</button><button class="alt" data-prob="'+o.id+'">مش مطابق</button></div>';
+  else if(o.st==="review")acts='<div class="acts"><button class="go" data-go="'+o.id+'">سجّل الشحن</button><button class="alt" data-prob="'+o.id+'">استفسار</button></div>';
+  l+='<div class="ord"><div class="r1"><span class="id">'+o.id+'</span>'+chip(o.st)+'</div>'
+   +'<div class="nm">'+o.name+'</div><div class="meta">'+o.gov+' · '+o.t+'</div>'
+   +'<div class="amt">'+o.amt.toLocaleString("en-US")+' جنيه</div>'+acts+'</div>';
+ });
+ document.getElementById("list").innerHTML=l||'<p class="meta" style="text-align:center;padding:30px 0">مفيش أوردرات هنا</p>';
+ var tb=document.querySelectorAll("[data-tab]");
+ for(var i=0;i<tb.length;i++)tb[i].addEventListener("click",function(){cur=this.getAttribute("data-tab");render()});
+ var gb=document.querySelectorAll("[data-go]");
+ for(var j=0;j<gb.length;j++)gb[j].addEventListener("click",function(){toast("اتسجّل — في النسخة الحقيقية بيتحدّث في الشيت")});
+ var pb=document.querySelectorAll("[data-prob]");
+ for(var k=0;k<pb.length;k++)pb[k].addEventListener("click",function(){toast("اتعلّم للمتابعة")});
+}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(e._h);e._h=setTimeout(function(){e.classList.remove("show")},1800)}
+document.getElementById("bell").addEventListener("click",function(){
+ var b=this;
+ if(!("Notification" in window)){toast("المتصفح ده مش بيدعم التنبيهات");return}
+ Notification.requestPermission().then(function(p){
+  if(p==="granted"){
+   b.classList.add("on");b.textContent="التنبيهات شغالة";
+   toast("التنبيهات اتفعّلت");
+   try{new Notification("MRK أوردرات",{body:"أوردر جديد MRK-1009 — 950 جنيه — الفيوم",icon:"icon-192.png"})}catch(e){}
+  }else{toast("التنبيهات متقفلة من إعدادات المتصفح")}
+ });
+});
+render();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/mrk-static-preview/store-preview/sw.js").catch(function(){})}
+</script>
+</body>
+</html>
