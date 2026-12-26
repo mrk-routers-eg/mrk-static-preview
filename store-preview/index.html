@@ -181,6 +181,20 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 .sbadge{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;border-radius:999px;padding:4px 11px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .sbadge.last{background:#ffb020;color:#2a1a00}
 .sbadge.few{background:rgba(53,214,255,.18);color:var(--cyan);border:1px solid rgba(53,214,255,.5)}
+.ships{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:14px}
+.ships th,.ships td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+.ships th{background:var(--field);font-size:12.5px;color:var(--dim);font-weight:800}
+.ships td:first-child{text-align:right;font-weight:700}
+.ships b{color:var(--cyan)}
+.warranty{margin:10px 0 0;padding:11px 13px;border-radius:12px;border:1px solid var(--wa);background:rgba(37,211,102,.08);font-size:14px;font-weight:800;line-height:1.7}
+.warranty b{color:var(--wa)}
+.warranty.sm{margin:12px 0 0;padding:9px 11px;font-size:13px;font-weight:700;text-align:center}
+.wals{margin:0 0 8px}
+.pay .wals .wal{margin:0 0 6px}
+.pay .wal .wn{font-size:12.5px;font-weight:800;color:var(--dim)}
+.ship label.off{opacity:.6;cursor:not-allowed}
+.fields input.bad,.govsel select.bad{border-color:#ff7b7b;box-shadow:0 0 0 1px #ff7b7b inset}
+.govsel select.bad{color:#ff7b7b}
 .govsel{margin:6px 0 2px}
 .govsel select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--txt);font-family:inherit;font-size:14.5px;outline:none;appearance:none}
 .govsel select:focus{border-color:var(--cyan)}
@@ -226,7 +240,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <p class="condnote">ليه تدفع تمن الجديد؟ رواتر 4G استيراد بحالة كويسة بأسعار تبدأ من 400 جنيه</p>
 
 <div class="shipstrip">
-<span>الشحن: 75 جنيه لمكتب البريد أو 125 جنيه للباب، بيتدفع مقدم</span>
+<span id="shipStripLine">الشحن حسب المحافظة: القاهرة والجيزة مكتب البريد 75 جنيه ولحد الباب 100 جنيه، وباقي المحافظات مكتب البريد 100 جنيه ولحد الباب 125 جنيه — وبيتدفع مقدم</span>
 <span>أوردر 3000 جنيه أو أكتر: شحن مجاني + جدية استلام 100 جنيه بتتخصم من الإجمالي</span>
 <span>الشحن في خلال يومين لأربع أيام عمل ماعدا الجمعة والسبت إجازة</span>
 <span>مواعيد الشحن من الأحد للخميس من 10&nbsp;ص لـ 2&nbsp;م</span>
@@ -247,14 +261,28 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <h3>إزاي تطلب؟</h3>
 <ol class="steps">
 <li>اختار الأجهزة وأضفها للسلة</li>
-<li>افتح السلة، حدد طريقة الشحن واكتب اسمك وعنوانك</li>
-<li>أوردر أقل من 3000 جنيه: حوّل مصاريف الشحن (75 لمكتب البريد أو 125 للباب) وارفع سكرين التحويل</li>
+<li>افتح السلة، اختار محافظتك وطريقة الشحن، واكتب اسمك وعنوانك</li>
+<li id="step3">أوردر أقل من 3000 جنيه: حوّل مصاريف الشحن حسب محافظتك (الأسعار في «الشحن والضمان» تحت) وارفع سكرين التحويل</li>
 <li>أوردر 3000 جنيه أو أكتر: الشحن مجاني، حوّل جدية استلام 100 جنيه — غير مستردة لأنها بتغطي مصاريف الشحن — وبتتخصم من إجمالي الطلب، والباقي بتدفعه عند الاستلام</li>
 <li>دوس «إتمام الطلب»، هيظهرلك رقم طلبك. احفظه أو انسخه، وتابع طلبك من «تتبع طلبك» فوق</li>
 </ol>
 </div>
 
 
+
+<div class="box" id="shipBox">
+<h3>الشحن والضمان</h3>
+<table class="ships">
+<thead><tr><th>المحافظة</th><th>لمكتب البريد</th><th>لحد الباب</th></tr></thead>
+<tbody id="shipTableBody"></tbody>
+</table>
+<ul>
+<li>مصاريف الشحن بتتدفع مقدم على <b>فودافون كاش</b> أو <b>اتصالات كاش</b>.</li>
+<li>أوردر 3000 جنيه أو أكتر: شحن مجاني + جدية استلام 100 جنيه (غير مستردة، بتغطي مصاريف الشحن) وبتتخصم من الإجمالي.</li>
+<li>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</li>
+</ul>
+<div class="warranty"><b>الضمان:</b> «<span id="warrantyTxt">ضمان استرجاع خلال أسبوع من تاريخ الاستلام</span>»</div>
+</div>
 
 <div class="box">
 <h3>تواصل معانا</h3>
@@ -313,7 +341,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <script>
 /* البيانات (المنتجات والأسعار والشحن) بقت في data.js — عدّل من هناك */
 var WA_NUMBER="201141755917";
-var WALLET="01015397247";
+var WALLET=(typeof WALLETS!=="undefined"&&WALLETS[0])?WALLETS[0].num:"01015397247";
 var ORDER_API=""; /* معاينة: مفيش أوردرات حقيقية بتتبعت */
 
 /* ================================================================ */
@@ -359,13 +387,40 @@ function interestLink(p){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURICom
 
 var shipGov="";
 function govPrice(id){
-  var o=GOV_SHIP[shipGov];
-  if(o&&typeof o[id]==="number")return o[id];
-  for(var i=0;i<SHIPPING.length;i++)if(SHIPPING[i].id===id)return SHIPPING[i].price;
-  return SHIPPING[0].price;
+  var r=govRates(shipGov);
+  if(!r)return 0;
+  return (typeof r[id]==="number")?r[id]:(typeof SHIP_PRICES.other[id]==="number"?SHIP_PRICES.other[id]:0);
+}
+function walletText(){
+  var a=[];for(var i=0;i<WALLETS.length;i++)a.push(WALLETS[i].name+" "+WALLETS[i].num);
+  return a.join(" أو ");
+}
+function walletRowsHTML(){
+  var h="";
+  for(var i=0;i<WALLETS.length;i++){
+    h+='<div class="wal"><span class="wn">'+WALLETS[i].name+'</span><b>'+WALLETS[i].num+'</b><button type="button" class="cpwal" data-wal="'+WALLETS[i].num+'">نسخ</button></div>';
+  }
+  return h;
+}
+function govNoteHTML(){
+  var m=SHIP_PRICES.metro,o=SHIP_PRICES.other;
+  if(!shipGov)return 'اختار محافظتك الأول — على أساسها بنحدد مصاريف الشحن (القاهرة والجيزة: '+fmt(m.office)+' مكتب بريد / '+fmt(m.door)+' للباب — باقي المحافظات: '+fmt(o.office)+' مكتب بريد / '+fmt(o.door)+' للباب).';
+  var r=govRates(shipGov);
+  return 'مصاريف الشحن لمحافظة <b>'+esc(shipGov)+'</b>: مكتب البريد <b>'+fmt(r.office)+' جنيه</b> — لحد الباب <b>'+fmt(r.door)+' جنيه</b>';
+}
+function fillShipInfo(){
+  var m=SHIP_PRICES.metro,o=SHIP_PRICES.other;
+  var strip=$("shipStripLine");
+  if(strip)strip.textContent="الشحن حسب المحافظة: القاهرة والجيزة مكتب البريد "+fmt(m.office)+" جنيه ولحد الباب "+fmt(m.door)+" جنيه، وباقي المحافظات مكتب البريد "+fmt(o.office)+" جنيه ولحد الباب "+fmt(o.door)+" جنيه — وبيتدفع مقدم";
+  var st=$("step3");
+  if(st)st.textContent="أوردر أقل من 3000 جنيه: حوّل مصاريف الشحن حسب محافظتك (الأسعار في «الشحن والضمان» تحت) وارفع سكرين التحويل";
+  var tb=$("shipTableBody");
+  if(tb)tb.innerHTML='<tr><td>القاهرة والجيزة</td><td><b>'+fmt(m.office)+'</b> جنيه</td><td><b>'+fmt(m.door)+'</b> جنيه</td></tr><tr><td>باقي المحافظات</td><td><b>'+fmt(o.office)+'</b> جنيه</td><td><b>'+fmt(o.door)+'</b> جنيه</td></tr>';
+  var wt=$("warrantyTxt");
+  if(wt)wt.textContent=WARRANTY_TEXT;
 }
 function govOptions(){
-  var h='<option value="">اختار المحافظة (اختياري)</option>';
+  var h='<option value="">اختار محافظتك</option>';
   for(var i=0;i<GOVS.length;i++){var g=GOVS[i];h+='<option value="'+g+'"'+(g===shipGov?" selected":"")+'>'+g+'</option>'}
   return h;
 }
@@ -469,7 +524,7 @@ var body=$("sheetBody"),n=count();
 if(n)window._done=null;
 var ft=document.querySelector(".sh-foot .note");
 if(ft){ft.style.display=window._done?"none":"";ft.textContent=freeShip()?"الطلب بيتسجل هنا على الموقع، والشحن مجاني — هنتواصل معاك على واتساب بعد ما نتأكد من جدية الاستلام":"الطلب بيتسجل هنا على الموقع، وهنتواصل معاك على واتساب بعد ما نتأكد من التحويل"}
-if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك:</p><div class="ordno" id="ordNo">'+esc(window._done)+'</div><button type="button" class="btn ghost" id="ordCopy">نسخ رقم الطلب</button><p style="font-size:13px">ابعته لينا على واتساب أو اكتبه في «تتبع طلبك»</p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);var oc=$("ordCopy");if(oc)oc.addEventListener("click",function(){var t=$("ordNo").textContent;function ok(){oc.textContent="اتنسخ ✓"}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){oc.textContent=t})}else{oc.textContent=t}});return}
+if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك:</p><div class="ordno" id="ordNo">'+esc(window._done)+'</div><button type="button" class="btn ghost" id="ordCopy">نسخ رقم الطلب</button><p style="font-size:13px">ابعته لينا على واتساب أو اكتبه في «تتبع طلبك»</p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</p><p>'+WARRANTY_TEXT+'.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);var oc=$("ordCopy");if(oc)oc.addEventListener("click",function(){var t=$("ordNo").textContent;function ok(){oc.textContent="اتنسخ ✓"}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){oc.textContent=t})}else{oc.textContent=t}});return}
 if(!n){
 body.innerHTML='<p class="empty">السلة فاضية — اختار جهاز وأضفه الأول</p>';
 $("checkout").style.display="none";
@@ -487,37 +542,39 @@ h+='<div class="ci"><img src="'+p.img+'" alt="">'
 }
 h+='<div class="ship"><h4>طريقة الشحن</h4>'
 +'<div class="govsel"><select id="fGov" aria-label="المحافظة">'+govOptions()+'</select></div>'
-+'<p class="govnote">'+(shipGov&&GOV_SHIP[shipGov]?'مصاريف الشحن لمحافظة <b>'+esc(shipGov)+'</b>: مكتب البريد <b>'+fmt(govPrice("office"))+' جنيه</b> — للباب <b>'+fmt(govPrice("door"))+' جنيه</b>':'اختار محافظتك عشان نحدد مصاريف الشحن. المحافظات اللي مش ليها سعر خاص بتتحسب على <b>'+fmt(govPrice("office"))+'</b> مكتب بريد / <b>'+fmt(govPrice("door"))+'</b> للباب')+'</p>';
++'<p class="govnote" id="govNote">'+govNoteHTML()+'</p>';
 h+=freeShip()
 ?'<div class="fship win">الشحن <b>مجاني</b> — إجمالي منتجاتك '+fmt(subtotal())+' جنيه (فوق '+fmt(FREE_SHIP_MIN)+' جنيه)، وجدية استلام <b>'+fmt(DEPOSIT)+' جنيه — غير مستردة (بتغطي مصاريف الشحن)</b> وبتتخصم من الإجمالي.</div>'
 :'<div class="fship">فاضل <b>'+fmt(toFree())+' جنيه</b> وتحصل على شحن مجاني (لما إجمالي منتجاتك يوصل '+fmt(FREE_SHIP_MIN)+' جنيه).</div>';
+var hasGov=!!shipGov;
 SHIPPING.forEach(function(s){
-h+='<label class="'+(s.id===shipId?"sel":"")+'"><span class="r"><input type="radio" name="ship" value="'+s.id+'"'+(s.id===shipId?" checked":"")+'> '+s.label+'</span><b>'+(freeShip()?'<span class="free-tag">مجاني</span> <s>'+govPrice(s.id)+'</s>':govPrice(s.id)+' جنيه')+'</b></label>';
+h+='<label class="'+(s.id===shipId&&hasGov?"sel":"")+(hasGov?"":" off")+'"><span class="r"><input type="radio" name="ship" value="'+s.id+'"'+(s.id===shipId?" checked":"")+(hasGov?"":" disabled")+'> '+s.label+'</span><b>'+(freeShip()?'<span class="free-tag">مجاني</span> <s>'+govPrice(s.id)+'</s>':(hasGov?govPrice(s.id)+' جنيه':'—'))+'</b></label>';
 });
 h+='</div><div class="fields"><h4>بياناتك للتوصيل</h4>'
-+'<input id="fName" type="text" placeholder="الاسم" value="'+esc(fNameVal())+'">'
-+'<input id="fAddr" type="text" placeholder="المحافظة والعنوان" value="'+esc(fAddrVal())+'">'
-+'<input id="fPhone" type="tel" inputmode="numeric" placeholder="رقم موبايلك" value="'+esc(fPhoneVal())+'"></div>';
++'<input id="fName" type="text" autocomplete="name" placeholder="الاسم" value="'+esc(fNameVal())+'">'
++'<input id="fAddr" type="text" autocomplete="street-address" placeholder="العنوان بالتفصيل (الشارع وعلامة مميزة)" value="'+esc(fAddrVal())+'">'
++'<input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="رقم موبايلك (11 رقم)" value="'+esc(fPhoneVal())+'"></div>';
 var st=subtotal(),sh=ship(),fee=shipFee();
 if(freeShip()){
 h+='<div class="pay"><h4>جدية استلام '+fmt(DEPOSIT)+' جنيه — غير مستردة (بتغطي مصاريف الشحن)</h4>'
-+'<p>إجمالي منتجاتك فوق '+fmt(FREE_SHIP_MIN)+' جنيه، فالشحن مجاني. حوّل <b>'+fmt(DEPOSIT)+' جنيه</b> جدية استلام على المحفظة دي، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه. الجدية غير مستردة وبتغطي مصاريف الشحن، وبتتخصم من الإجمالي، والباقي <b>'+fmt(subtotal()-DEPOSIT)+' جنيه</b> بتدفعه عند الاستلام:</p>'
-+'<div class="wal"><b id="walNum">'+WALLET+'</b><button type="button" id="copyWal">نسخ الرقم</button></div>'
++'<p>إجمالي منتجاتك فوق '+fmt(FREE_SHIP_MIN)+' جنيه، فالشحن مجاني. حوّل <b>'+fmt(DEPOSIT)+' جنيه</b> جدية استلام على أي محفظة من دول، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه. الجدية غير مستردة وبتغطي مصاريف الشحن، وبتتخصم من الإجمالي، والباقي <b>'+fmt(subtotal()-DEPOSIT)+' جنيه</b> بتدفعه عند الاستلام:</p>'
++'<div class="wals">'+walletRowsHTML()+'</div>'
 +'<input id="fSender" type="tel" inputmode="numeric" placeholder="الرقم اللي حولت منه" value="'+esc(fSenderVal())+'">'
 +(ORDER_API?'<label class="shot">ارفع سكرين التحويل<input id="fShot" type="file" accept="image/*"></label><div id="shotName" class="shotname"></div><input id="fWeb" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':'')+'<label class="chk"><input type="checkbox" id="fPaid"'+(window._fc?" checked":"")+'> حولت جدية الاستلام'+(ORDER_API?' ورفعت السكرين':' وهبعت سكرين التحويل على واتساب')+'</label></div>';
 }else{
 h+='<div class="pay"><h4>مصاريف الشحن مقدم</h4>'
-+'<p>حوّل <b>'+fee+' جنيه</b> مصاريف الشحن ('+sh.label+') على المحفظة دي، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه:</p>'
-+'<div class="wal"><b id="walNum">'+WALLET+'</b><button type="button" id="copyWal">نسخ الرقم</button></div>'
++'<p>حوّل <b>'+fee+' جنيه</b> مصاريف الشحن ('+sh.label+') على أي محفظة من دول، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه:</p>'
++'<div class="wals">'+walletRowsHTML()+'</div>'
 +'<input id="fSender" type="tel" inputmode="numeric" placeholder="الرقم اللي حولت منه" value="'+esc(fSenderVal())+'">'
 +(ORDER_API?'<label class="shot">ارفع سكرين التحويل<input id="fShot" type="file" accept="image/*"></label><div id="shotName" class="shotname"></div><input id="fWeb" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':'')+'<label class="chk"><input type="checkbox" id="fPaid"'+(window._fc?" checked":"")+'> حولت مصاريف الشحن'+(ORDER_API?' ورفعت السكرين':' وهبعت سكرين التحويل على واتساب')+'</label></div>';
 }
 h+='<div class="tot">'
 +'<div class="row"><span>المنتجات</span><span>'+fmt(st)+' جنيه</span></div>'
-+'<div class="row"><span>الشحن'+(shipGov?' ('+esc(shipGov)+')':'')+'</span><span>'+(fee?fmt(fee)+' جنيه':'<span class="free-tag">مجاني</span>')+'</span></div>'
++'<div class="row"><span>الشحن'+(shipGov?' ('+esc(shipGov)+')':'')+'</span><span>'+(freeShip()?'<span class="free-tag">مجاني</span>':(shipGov?fmt(fee)+' جنيه':'—'))+'</span></div>'
 +(freeShip()?'<div class="row"><span>جدية الاستلام (غير مستردة — تدفعها دلوقتي)</span><span>'+fmt(DEPOSIT)+' جنيه</span></div>'
 +'<div class="row"><span>المتبقي عند الاستلام</span><span>'+fmt(st-DEPOSIT)+' جنيه</span></div>':'')
-+'<div class="row grand"><span>الإجمالي</span><b>'+fmt(st+fee)+' جنيه</b></div></div>';
++'<div class="row grand"><span>الإجمالي</span><b>'+fmt(st+fee)+' جنيه</b></div></div>'
++'<div class="warranty sm">'+WARRANTY_TEXT+'</div>';
 body.innerHTML=h;
 bind(body,"data-inc",function(id){setQty(id,cart[id]+1)});
 bind(body,"data-dec",function(id){setQty(id,cart[id]-1)});
@@ -526,10 +583,17 @@ var radios=body.querySelectorAll('input[name="ship"]');
 for(var i=0;i<radios.length;i++)radios[i].addEventListener("change",function(){shipId=this.value;keepFields();renderSheet()});
 var _gs=$("fGov");if(_gs)_gs.addEventListener("change",function(){keepFields();shipGov=this.value;renderSheet()});
 var _sf=$("fShot");if(_sf)_sf.addEventListener("change",function(){var n=$("shotName");n.textContent=this.files[0]?("✓ "+this.files[0].name):""});
-var _cw=$("copyWal");if(_cw)_cw.addEventListener("click",function(){var b=this;function ok(){b.textContent="اتنسخ ✓";setTimeout(function(){b.textContent="نسخ الرقم"},1500)}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(WALLET).then(ok,function(){})}else{var t=document.createElement("input");t.value=WALLET;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}});
+var _cps=body.querySelectorAll(".cpwal");
+for(var _i=0;_i<_cps.length;_i++)_cps[_i].addEventListener("click",function(){copyText(this.getAttribute("data-wal"),this)});
 }
 function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function copyText(txt,btn){
+  var lbl=btn.getAttribute("data-lbl")||btn.textContent;
+  btn.setAttribute("data-lbl",lbl);
+  function ok(){btn.textContent="اتنسخ ✓";setTimeout(function(){btn.textContent=lbl},1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){})}
+  else{var t=document.createElement("input");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}
+}
 function fNameVal(){var e=$("fName");return e?e.value:(window._fn||"")}
 function fAddrVal(){var e=$("fAddr");return e?e.value:(window._fa||"")}
 function fPhoneVal(){var e=$("fPhone");return e?e.value:(window._fp||"")}
@@ -537,6 +601,15 @@ function fSenderVal(){var e=$("fSender");return e?e.value:(window._fs||"")}
 function keepFields(){window._sg=shipGov;window._fn=fNameVal();window._fa=fAddrVal();window._fp=fPhoneVal();window._fs=fSenderVal();var c=$("fPaid");if(c)window._fc=c.checked}
 function dig(s){return (s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^0-9]/g,"")}
 function showErr(t){var e=$("err");e.textContent=t;e.classList.add("show")}
+function normPhone(v){
+  var d=dig(v);
+  if(/^0020[0-9]{10}$/.test(d))d=d.slice(4);
+  else if(/^20[0-9]{10}$/.test(d))d=d.slice(2);
+  if(/^1[0125][0-9]{8}$/.test(d))d="0"+d;
+  return d;
+}
+function clearBad(){var a=document.querySelectorAll(".bad");for(var i=0;i<a.length;i++)a[i].classList.remove("bad")}
+function markBad(el){if(!el)return;el.classList.add("bad");try{el.focus()}catch(e){}}
 function bind(root,attr,fn){
 var els=root.querySelectorAll("["+attr+"]");
 for(var i=0;i<els.length;i++)(function(el){el.addEventListener("click",function(){fn(el.getAttribute(attr))})})(els[i]);
@@ -558,11 +631,14 @@ function waLink(lines){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURICompo
 function checkout(){
 keepFields();
 $("err").classList.remove("show");
-var ph=dig(fPhoneVal()),sn=dig(fSenderVal()),okp=/^01[0125][0-9]{8}$/;
-if(!fNameVal().trim()||!fAddrVal().trim()){showErr("اكتب الاسم والعنوان الأول");return}
-if(!okp.test(ph)){showErr("اكتب رقم موبايلك صح (11 رقم)");return}
+clearBad();
+var ph=normPhone(fPhoneVal()),sn=normPhone(fSenderVal()),okp=/^01[0125][0-9]{8}$/;
+if(!shipGov){showErr("اختار محافظتك الأول عشان نحسب مصاريف الشحن");markBad($("fGov"));return}
+if(!fNameVal().trim()){showErr("اكتب اسمك");markBad($("fName"));return}
+if(!fAddrVal().trim()){showErr("اكتب عنوانك بالتفصيل (الشارع وعلامة مميزة)");markBad($("fAddr"));return}
+if(!okp.test(ph)){showErr("رقم موبايلك مش صح — 11 رقم يبدأ ب 010 أو 011 أو 012 أو 015");markBad($("fPhone"));return}
 var fileEl=$("fShot"),file=fileEl&&fileEl.files&&fileEl.files[0];
-if(!okp.test(sn)){showErr(freeShip()?"اكتب الرقم اللي حوّلت منه جدية الاستلام (11 رقم)":"اكتب الرقم اللي حولت منه (11 رقم)");return}
+if(!okp.test(sn)){showErr(freeShip()?"اكتب الرقم اللي حوّلت منه جدية الاستلام (11 رقم)":"اكتب الرقم اللي حولت منه (11 رقم)");markBad($("fSender"));return}
 if(ORDER_API&&!file){showErr(freeShip()?"ارفع سكرين تحويل جدية الاستلام الأول":"ارفع سكرين التحويل الأول");return}
 if(!window._fc){showErr(freeShip()?"حوّل جدية الاستلام الأول وأكد إنك حوّلت":"حوّل مصاريف الشحن الأول وأكد إنك حولت");return}
 var lines=["أهلاً، عايز أطلب من MRK:"],items=[];
@@ -570,13 +646,13 @@ for(var k in cart){var p=prod(k);if(p&&!p.soon&&!isSoldOut(p)){lines.push("• "
 var sh=ship();
 if(freeShip()){
 lines.push("الشحن: "+sh.label+" = مجاني (إجمالي الطلب فوق "+fmt(FREE_SHIP_MIN)+" جنيه)");
-lines.push("جدية استلام: "+fmt(DEPOSIT)+" جنيه (مدفوعة مقدماً على محفظة "+WALLET+"، غير مستردة — بتغطي مصاريف الشحن)");
+lines.push("جدية استلام: "+fmt(DEPOSIT)+" جنيه (مدفوعة مقدماً على محفظة "+walletText()+"، غير مستردة — بتغطي مصاريف الشحن)");
 lines.push("الرقم اللي حولت منه: "+sn);
 lines.push("الإجمالي: "+fmt(subtotal())+" جنيه");
 lines.push("المدفوع مقدماً (جدية استلام): "+fmt(DEPOSIT)+" جنيه");
 lines.push("المتبقي عند الاستلام: "+fmt(subtotal()-DEPOSIT)+" جنيه")
 }
-else{lines.push("الشحن: "+sh.label+" = "+govPrice(shipId)+" جنيه (مدفوع مقدم على محفظة "+WALLET+")");lines.push("الرقم اللي حولت منه: "+sn);lines.push("الإجمالي: "+fmt(subtotal()+shipFee())+" جنيه")}
+else{lines.push("الشحن: "+sh.label+" = "+govPrice(shipId)+" جنيه (مدفوع مقدم على محفظة "+walletText()+")");lines.push("الرقم اللي حولت منه: "+sn);lines.push("الإجمالي: "+fmt(subtotal()+shipFee())+" جنيه")}
 if(shipGov)lines.push("المحافظة: "+shipGov);
 lines.push("الاسم: "+fNameVal().trim());
 lines.push("الموبايل: "+ph);
@@ -635,7 +711,7 @@ $("trClose").addEventListener("click",trClose);
 $("trBackdrop").addEventListener("click",trClose);
 $("trGo").addEventListener("click",trSearch);
 
-renderTabs();renderProducts();renderBar();renderSheet();
+fillShipInfo();renderTabs();renderProducts();renderBar();renderSheet();
 /* ---- تثبيت التطبيق (PWA) ---- */
 var _di=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();_di=e});
@@ -655,7 +731,10 @@ var q=location.search;
 var mt=q.match(/theme=(dark|black|light)/);if(mt)applyTheme(mt[1]);
 if(q.indexOf("demo=cart")>-1){cart={"viva-4g":2};save();renderBar();renderSheet();openSheet()}
 if(q.indexOf("demo=bar")>-1){cart={"viva-4g":1};save();renderBar();renderSheet()}
-if(q.indexOf("demo=gov")>-1){GOV_SHIP={"أسوان":{office:95,door:145},"الإسكندرية":{office:85,door:135},"مطروح":{office:110,door:160}};shipGov="أسوان";cart={"viva-4g":1};save();renderBar();renderSheet();openSheet()}
+if(q.indexOf("demo=gov")>-1){var gm=q.match(/[?&]g=([^&]+)/);shipGov=gm?decodeURIComponent(gm[1]):"الفيوم";cart={"viva-4g":1};save();renderBar();renderSheet();openSheet()}
+if(q.indexOf("demo=pay")>-1){var gm2=q.match(/[?&]g=([^&]+)/);shipGov=gm2?decodeURIComponent(gm2[1]):"الفيوم";cart={"viva-4g":1};window._fn="أحمد محمد علي";window._fa="شارع الجمهورية، عمارة 12، الدور التاني";window._fp="01012345678";window._fs="01098765432";save();renderBar();renderSheet();openSheet();setTimeout(function(){var _b=document.getElementById("sheetBody");if(_b)_b.scrollTop=_b.scrollHeight},250)}
+if(q.indexOf("scroll=ship")>-1){setTimeout(function(){document.documentElement.style.scrollBehavior="auto";var b=document.getElementById("shipBox");if(b)window.scrollTo(0,b.getBoundingClientRect().top+window.pageYOffset-8)},150)}
+if(q.indexOf("demo=info")>-1){["products","tabs"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display="none"});var ps=document.querySelector(".psearch");if(ps)ps.style.display="none";var sc=document.querySelector(".sec");if(sc)sc.style.display="none"}
 if(q.indexOf("demo=last")>-1){var _pq=document.getElementById("pq");_pq.value="E5332";searchQ="E5332";document.getElementById("pqx").style.display="block";document.getElementById("tabs").style.display="none";renderProducts()}
 if(q.indexOf("demo=track")>-1){trOpen();document.getElementById("trId").value="MRK-1006";document.getElementById("trPhone").value="01012345678";document.getElementById("trRes").innerHTML='رقم الطلب: <b style="direction:ltr;unicode-bidi:embed">MRK-1006</b>'+stepperHTML("جاري الشحن")+'<div class="st">جاري الشحن</div><div class="tr-meta">المراحل بتتحدث لوحدها من شيت الأوردرات</div>'}
 </script>
