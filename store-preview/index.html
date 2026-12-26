@@ -596,6 +596,7 @@ function copyText(txt,btn){
 }
 function fNameVal(){var e=$("fName");return e?e.value:(window._fn||"")}
 function fAddrVal(){var e=$("fAddr");return e?e.value:(window._fa||"")}
+function addrFull(){var a=fAddrVal().trim();return shipGov?(shipGov+"، "+a):a}
 function fPhoneVal(){var e=$("fPhone");return e?e.value:(window._fp||"")}
 function fSenderVal(){var e=$("fSender");return e?e.value:(window._fs||"")}
 function keepFields(){window._sg=shipGov;window._fn=fNameVal();window._fa=fAddrVal();window._fp=fPhoneVal();window._fs=fSenderVal();var c=$("fPaid");if(c)window._fc=c.checked}
@@ -653,10 +654,9 @@ lines.push("المدفوع مقدماً (جدية استلام): "+fmt(DEPOSIT)+
 lines.push("المتبقي عند الاستلام: "+fmt(subtotal()-DEPOSIT)+" جنيه")
 }
 else{lines.push("الشحن: "+sh.label+" = "+govPrice(shipId)+" جنيه (مدفوع مقدم على محفظة "+walletText()+")");lines.push("الرقم اللي حولت منه: "+sn);lines.push("الإجمالي: "+fmt(subtotal()+shipFee())+" جنيه")}
-if(shipGov)lines.push("المحافظة: "+shipGov);
 lines.push("الاسم: "+fNameVal().trim());
 lines.push("الموبايل: "+ph);
-lines.push("العنوان: "+fAddrVal().trim());
+lines.push("العنوان: "+addrFull());
 var btn=$("checkout");
 if(!ORDER_API){lines.push(freeShip()?"هبعت سكرين تحويل جدية الاستلام هنا في الشات.":"هبعت سكرين التحويل هنا في الشات.");window.location.href=waLink(lines);return}
 if(btn.disabled)return;
@@ -665,7 +665,7 @@ function fallback(){btn.disabled=false;btn.textContent=oldTxt;lines.push(freeShi
 shotCompress(file,function(data){
 if(!data){fallback();return}
 var wf=$("fWeb");
-var payload={name:fNameVal().trim(),phone:ph,addr:fAddrVal().trim(),sender:sn,gov:shipGov,items:items.join(" | "),subtotal:subtotal(),fee:shipFee(),deposit:freeShip()?DEPOSIT:0,depositNote:freeShip()?"غير مستردة (بتغطي مصاريف الشحن)":"",dueOnDelivery:freeShip()?subtotal()-DEPOSIT:subtotal(),ship:sh.label+(freeShip()?" (شحن مجاني + جدية استلام "+fmt(DEPOSIT)+" جنيه)":""),shot:data,website:wf?wf.value:""};
+var payload={name:fNameVal().trim(),phone:ph,addr:addrFull(),sender:sn,gov:shipGov,items:items.join(" | "),subtotal:subtotal(),fee:shipFee(),deposit:freeShip()?DEPOSIT:0,depositNote:freeShip()?"غير مستردة (بتغطي مصاريف الشحن)":"",dueOnDelivery:freeShip()?subtotal()-DEPOSIT:subtotal(),ship:sh.label+(freeShip()?" (شحن مجاني + جدية استلام "+fmt(DEPOSIT)+" جنيه)":""),shot:data,website:wf?wf.value:""};
 var done=false,tm=setTimeout(function(){if(!done){done=true;fallback()}},40000);
 fetch(ORDER_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
 .then(function(r){return r.json()})
