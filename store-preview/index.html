@@ -277,7 +277,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <tbody id="shipTableBody"></tbody>
 </table>
 <ul>
-<li>مصاريف الشحن بتتدفع مقدم على <b>فودافون كاش</b> أو <b>اتصالات كاش</b>.</li>
+<li>مصاريف الشحن بتتدفع مقدم على <b>فودافون كاش</b>.</li>
 <li>أوردر 3000 جنيه أو أكتر: شحن مجاني + جدية استلام 100 جنيه (غير مستردة، بتغطي مصاريف الشحن) وبتتخصم من الإجمالي.</li>
 <li>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</li>
 </ul>
@@ -337,7 +337,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 
 <div class="toast" id="toast">اتضاف للسلة ✓</div>
 
-<script src="/mrk-static-preview/store-preview/data.js?v=3"></script>
+<script src="/mrk-static-preview/store-preview/data.js?v=4"></script>
 <script>
 /* البيانات (المنتجات والأسعار والشحن) بقت في data.js — عدّل من هناك */
 var WA_NUMBER="201141755917";
@@ -557,13 +557,13 @@ h+='</div><div class="fields"><h4>بياناتك للتوصيل</h4>'
 var st=subtotal(),sh=ship(),fee=shipFee();
 if(freeShip()){
 h+='<div class="pay"><h4>جدية استلام '+fmt(DEPOSIT)+' جنيه — غير مستردة (بتغطي مصاريف الشحن)</h4>'
-+'<p>إجمالي منتجاتك فوق '+fmt(FREE_SHIP_MIN)+' جنيه، فالشحن مجاني. حوّل <b>'+fmt(DEPOSIT)+' جنيه</b> جدية استلام على أي محفظة من دول، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه. الجدية غير مستردة وبتغطي مصاريف الشحن، وبتتخصم من الإجمالي، والباقي <b>'+fmt(subtotal()-DEPOSIT)+' جنيه</b> بتدفعه عند الاستلام:</p>'
++'<p>إجمالي منتجاتك فوق '+fmt(FREE_SHIP_MIN)+' جنيه، فالشحن مجاني. حوّل <b>'+fmt(DEPOSIT)+' جنيه</b> جدية استلام على محفظة فودافون كاش، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه. الجدية غير مستردة وبتغطي مصاريف الشحن، وبتتخصم من الإجمالي، والباقي <b>'+fmt(subtotal()-DEPOSIT)+' جنيه</b> بتدفعه عند الاستلام:</p>'
 +'<div class="wals">'+walletRowsHTML()+'</div>'
 +'<input id="fSender" type="tel" inputmode="numeric" placeholder="الرقم اللي حولت منه" value="'+esc(fSenderVal())+'">'
 +(ORDER_API?'<label class="shot">ارفع سكرين التحويل<input id="fShot" type="file" accept="image/*"></label><div id="shotName" class="shotname"></div><input id="fWeb" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':'')+'<label class="chk"><input type="checkbox" id="fPaid"'+(window._fc?" checked":"")+'> حولت جدية الاستلام'+(ORDER_API?' ورفعت السكرين':' وهبعت سكرين التحويل على واتساب')+'</label></div>';
 }else{
 h+='<div class="pay"><h4>مصاريف الشحن مقدم</h4>'
-+'<p>حوّل <b>'+fee+' جنيه</b> مصاريف الشحن ('+sh.label+') على أي محفظة من دول، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه:</p>'
++'<p>حوّل <b>'+fee+' جنيه</b> مصاريف الشحن ('+sh.label+') على محفظة فودافون كاش، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه:</p>'
 +'<div class="wals">'+walletRowsHTML()+'</div>'
 +'<input id="fSender" type="tel" inputmode="numeric" placeholder="الرقم اللي حولت منه" value="'+esc(fSenderVal())+'">'
 +(ORDER_API?'<label class="shot">ارفع سكرين التحويل<input id="fShot" type="file" accept="image/*"></label><div id="shotName" class="shotname"></div><input id="fWeb" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':'')+'<label class="chk"><input type="checkbox" id="fPaid"'+(window._fc?" checked":"")+'> حولت مصاريف الشحن'+(ORDER_API?' ورفعت السكرين':' وهبعت سكرين التحويل على واتساب')+'</label></div>';
