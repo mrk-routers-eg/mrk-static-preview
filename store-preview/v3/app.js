@@ -105,12 +105,12 @@ function syncCmpBtns(){
 function renderCmpBar(){
   var v=cmpGet(),bar=$("cmpBar");
   if(!bar){bar=document.createElement("div");bar.id="cmpBar";bar.style.display="none";document.body.appendChild(bar)}
-  document.body.style.paddingBottom="64px";
+  document.body.style.paddingBottom="80px";
   if(!v.length){bar.style.display="none";bar.innerHTML="";return}
   bar.style.display="";
   bar.innerHTML='<div class="cmpIn"><b>المقارنة ('+v.length+')</b>'
    +v.map(function(id){var p=prod(id);return '<span class="chip">'+esc(p.name)+' <button type="button" data-cmp-rm="'+id+'" aria-label="شيل من المقارنة">×</button></span>'}).join("")
-   +'<a class="btn go2" href="'+BASE+'compare.html">قارن دلوقتي</a>'
+   +(document.body.getAttribute("data-page")==="compare"?"":'<a class="btn go2" href="'+BASE+'compare.html">قارن دلوقتي</a>')
    +'<button type="button" class="lnk" data-cmp-clear>مسح</button></div>';
 }
 function initCompare(){
