@@ -281,7 +281,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <li>أوردر 3000 جنيه أو أكتر: شحن مجاني + جدية استلام 100 جنيه (غير مستردة، بتغطي مصاريف الشحن) وبتتخصم من الإجمالي.</li>
 <li>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</li>
 </ul>
-<div class="warranty"><b>الضمان:</b> «<span id="warrantyTxt">ضمان استرجاع خلال أسبوع من تاريخ الاستلام</span>»</div>
+<div class="warranty"><b>الضمان:</b> «<span id="warrantyTxt">ضمان استبدال خلال أسبوع من تاريخ الاستلام</span>»<br><span id="warrantyNote">شحن المرتجع على العميل</span></div>
 </div>
 
 <div class="box">
@@ -337,7 +337,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 
 <div class="toast" id="toast">اتضاف للسلة ✓</div>
 
-<script src="/mrk-static-preview/store-preview/data.js?v=4"></script>
+<script src="/mrk-static-preview/store-preview/data.js?v=5"></script>
 <script>
 /* البيانات (المنتجات والأسعار والشحن) بقت في data.js — عدّل من هناك */
 var WA_NUMBER="201141755917";
@@ -418,6 +418,8 @@ function fillShipInfo(){
   if(tb)tb.innerHTML='<tr><td>القاهرة والجيزة</td><td><b>'+fmt(m.office)+'</b> جنيه</td><td><b>'+fmt(m.door)+'</b> جنيه</td></tr><tr><td>باقي المحافظات</td><td><b>'+fmt(o.office)+'</b> جنيه</td><td><b>'+fmt(o.door)+'</b> جنيه</td></tr>';
   var wt=$("warrantyTxt");
   if(wt)wt.textContent=WARRANTY_TEXT;
+  var wn=$("warrantyNote");
+  if(wn)wn.textContent=WARRANTY_NOTE;
 }
 function govOptions(){
   var h='<option value="">اختار محافظتك</option>';
@@ -524,7 +526,7 @@ var body=$("sheetBody"),n=count();
 if(n)window._done=null;
 var ft=document.querySelector(".sh-foot .note");
 if(ft){ft.style.display=window._done?"none":"";ft.textContent=freeShip()?"الطلب بيتسجل هنا على الموقع، والشحن مجاني — هنتواصل معاك على واتساب بعد ما نتأكد من جدية الاستلام":"الطلب بيتسجل هنا على الموقع، وهنتواصل معاك على واتساب بعد ما نتأكد من التحويل"}
-if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك:</p><div class="ordno" id="ordNo">'+esc(window._done)+'</div><button type="button" class="btn ghost" id="ordCopy">نسخ رقم الطلب</button><p style="font-size:13px">ابعته لينا على واتساب أو اكتبه في «تتبع طلبك»</p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</p><p>'+WARRANTY_TEXT+'.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);var oc=$("ordCopy");if(oc)oc.addEventListener("click",function(){var t=$("ordNo").textContent;function ok(){oc.textContent="اتنسخ ✓"}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){oc.textContent=t})}else{oc.textContent=t}});return}
+if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك:</p><div class="ordno" id="ordNo">'+esc(window._done)+'</div><button type="button" class="btn ghost" id="ordCopy">نسخ رقم الطلب</button><p style="font-size:13px">ابعته لينا على واتساب أو اكتبه في «تتبع طلبك»</p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</p><p>'+WARRANTY_TEXT+'، '+WARRANTY_NOTE+'.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);var oc=$("ordCopy");if(oc)oc.addEventListener("click",function(){var t=$("ordNo").textContent;function ok(){oc.textContent="اتنسخ ✓"}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){oc.textContent=t})}else{oc.textContent=t}});return}
 if(!n){
 body.innerHTML='<p class="empty">السلة فاضية — اختار جهاز وأضفه الأول</p>';
 $("checkout").style.display="none";
@@ -574,7 +576,7 @@ h+='<div class="tot">'
 +(freeShip()?'<div class="row"><span>جدية الاستلام (غير مستردة — تدفعها دلوقتي)</span><span>'+fmt(DEPOSIT)+' جنيه</span></div>'
 +'<div class="row"><span>المتبقي عند الاستلام</span><span>'+fmt(st-DEPOSIT)+' جنيه</span></div>':'')
 +'<div class="row grand"><span>الإجمالي</span><b>'+fmt(st+fee)+' جنيه</b></div></div>'
-+'<div class="warranty sm">'+WARRANTY_TEXT+'</div>';
++'<div class="warranty sm">'+WARRANTY_TEXT+' — '+WARRANTY_NOTE+'</div>';
 body.innerHTML=h;
 bind(body,"data-inc",function(id){setQty(id,cart[id]+1)});
 bind(body,"data-dec",function(id){setQty(id,cart[id]-1)});
