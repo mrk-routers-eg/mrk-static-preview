@@ -472,7 +472,7 @@ function initPolicy(){
 }
 
 /* ---------- تشغيل ---------- */
-function asset(u){if(!u)return u;if(/^(https?:|data:|\/)/i.test(u))return u;return BASE+u}
+function asset(u){return u}
 document.addEventListener("DOMContentLoaded",function(){
   var page=document.body.getAttribute("data-page")||"";
   if(typeof PRODUCTS!=="undefined"&&PRODUCTS.forEach)PRODUCTS.forEach(function(p){p.img=asset(p.img);if(p.imgs&&p.imgs.length)p.imgs=p.imgs.map(asset)});
