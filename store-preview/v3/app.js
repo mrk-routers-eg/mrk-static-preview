@@ -1,4 +1,4 @@
-var BASE="/mrk-static-preview/store-preview/v2/";
+var BASE="/mrk-static-preview/store-preview/v3/";
 /* ================= MRK store v2 — منطق مشترك ================= */
 var ORDER_API="";              /* معاينة: مفيش أوردرات حقيقية بتتبعت */
 var WA_NUMBER="201141755917";   /* رقم الواتساب */
