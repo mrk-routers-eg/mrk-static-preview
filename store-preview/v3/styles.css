@@ -359,3 +359,10 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 body[data-page="compare"]{padding-bottom:70px}
 #cmpBar .go2{background:var(--cyan);color:var(--cyan-ink);border-radius:10px;font-weight:900;text-decoration:none;border:none}
 #cmpBar .go2{display:inline-block;width:auto!important;padding:8px 16px}
+
+/* تقييمات العملاء */
+.revs{display:grid;gap:10px;margin-top:8px}
+.rev{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.rev .revh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.rev .stars{color:#f5b301;letter-spacing:2px;font-size:14px;direction:ltr;unicode-bidi:isolate}
+.rev p{margin:6px 0 0;font-size:13.5px;line-height:1.8;color:var(--dim,#9fb3c8)}

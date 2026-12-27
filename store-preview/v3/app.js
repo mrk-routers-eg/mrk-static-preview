@@ -242,6 +242,19 @@ function initHome(){
 }
 
 /* ================= صفحة المنتج ================= */
+/* ---------- تقييمات العملاء (بتظهر بس لما يكون فيه محتوى حقيقي) ---------- */
+function reviewsHTML(pid){
+  var rv=(typeof REVIEWS!=="undefined"&&REVIEWS&&REVIEWS[pid])||[];
+  if(!rv.length)return "";
+  var rows=rv.map(function(r){
+    var st=parseInt(r.stars,10);if(!(st>=0&&st<=5))st=0;
+    var s="";for(var i=0;i<5;i++)s+=(i<st?"\u2605":"\u2606");
+    return '<div class="rev"><div class="revh"><b>'+esc(r.name||"\u0639\u0645\u064a\u0644")+'</b><span class="stars" aria-label="'+st+' \u0645\u0646 5">'+s+'</span></div>'
+      +(r.text?'<p>'+esc(r.text)+'</p>':'')+'</div>';
+  }).join("");
+  return '<h2 style="font-size:17px;margin:18px 0 6px">\u062a\u0642\u064a\u064a\u0645\u0627\u062a \u0627\u0644\u0639\u0645\u0644\u0627\u0621</h2><div class="revs">'+rows+'</div>';
+}
+
 function initProduct(){
   var id=(location.search.match(/[?&]id=([^&]+)/)||[])[1];
   id=id?decodeURIComponent(id):"";
@@ -268,6 +281,7 @@ function initProduct(){
      }).join("")+'</tbody></table>':'<p style="color:var(--dim)">المواصفات التفصيلية قريبا.</p>')
    +(p.fit?'<h2 style="font-size:17px;margin:18px 0 6px">مناسب لمين؟</h2><p style="font-size:14.5px;line-height:1.8;color:var(--feat)">'+esc(p.fit)+'</p>':'')
    +(p.feats&&p.feats.length?'<h2 style="font-size:17px;margin:18px 0 6px">مميزات</h2><ul class="feats">'+p.feats.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+'</ul>':'')
+   +reviewsHTML(p.id)
    +'<p style="margin:16px 0 0"><a href="'+BASE+'index.html" style="color:var(--cyan);font-weight:800;text-decoration:none">← رجوع لكل المنتجات</a></p>'
    +'</div>';
   var ths=qsa("#pdp .ths button");
