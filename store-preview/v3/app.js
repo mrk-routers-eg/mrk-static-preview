@@ -105,7 +105,10 @@ function syncCmpBtns(){
 function renderCmpBar(){
   var v=cmpGet(),bar=$("cmpBar");
   if(!bar){bar=document.createElement("div");bar.id="cmpBar";bar.style.display="none";document.body.appendChild(bar)}
-  document.body.style.paddingBottom="80px";
+  var cb=document.querySelector(".bar");
+  var off=(cb&&cb.offsetHeight)?cb.offsetHeight:0;
+  bar.style.bottom=off+"px";
+  document.body.style.paddingBottom=(80+off)+"px";
   if(!v.length){bar.style.display="none";bar.innerHTML="";return}
   bar.style.display="";
   bar.innerHTML='<div class="cmpIn"><b>المقارنة ('+v.length+')</b>'
