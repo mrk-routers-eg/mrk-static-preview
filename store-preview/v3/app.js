@@ -83,16 +83,71 @@ document.addEventListener("click",function(e){
 });
 
 /* ---------- هيدر/فوتر ---------- */
+
+/* ---------- مقارنة الموديلات ---------- */
+function cmpGet(){try{var v=JSON.parse(localStorage.getItem("mrk_cmp_v1")||"[]");return Array.isArray(v)?v.filter(function(id){return !!prod(id)}):[]}catch(e){return []}}
+function cmpSet(v){try{localStorage.setItem("mrk_cmp_v1",JSON.stringify(v))}catch(e){}}
+function cmpToggle(id){
+  var v=cmpGet(),i=v.indexOf(id);
+  if(i>-1)v.splice(i,1);
+  else{if(v.length>=3)v.shift();v.push(id)}
+  cmpSet(v);renderCmpBar();syncCmpBtns();
+  return v;
+}
+function syncCmpBtns(){
+  var v=cmpGet();
+  qsa("[data-cmp]").forEach(function(b){
+    var on=v.indexOf(b.getAttribute("data-cmp"))>-1;
+    b.textContent=on?"في المقارنة ✓":"أضف للمقارنة";
+    b.classList.toggle("on",on);
+  });
+}
+function renderCmpBar(){
+  var v=cmpGet(),bar=$("cmpBar");
+  if(!bar){bar=document.createElement("div");bar.id="cmpBar";bar.style.display="none";document.body.appendChild(bar)}
+  document.body.style.paddingBottom="64px";
+  if(!v.length){bar.style.display="none";bar.innerHTML="";return}
+  bar.style.display="";
+  bar.innerHTML='<div class="cmpIn"><b>المقارنة ('+v.length+')</b>'
+   +v.map(function(id){var p=prod(id);return '<span class="chip">'+esc(p.name)+' <button type="button" data-cmp-rm="'+id+'" aria-label="شيل من المقارنة">×</button></span>'}).join("")
+   +'<a class="btn go2" href="'+BASE+'compare.html">قارن دلوقتي</a>'
+   +'<button type="button" class="lnk" data-cmp-clear>مسح</button></div>';
+}
+function initCompare(){
+  var box=$("cmpWrap");if(!box)return;
+  var v=cmpGet();
+  if(!v.length){box.innerHTML='<p class="empty2">لسه مفيش موديلات في المقارنة. افتح أي موديل واضغط «أضف للمقارنة»، وتقدر تقارن لحد ٣ موديلات.</p>';return}
+  var ps=v.map(prod).filter(Boolean);
+  var keys=[];
+  ps.forEach(function(p){(p.specs||[]).forEach(function(f){var i=f.indexOf(":");if(i>0){var k=f.slice(0,i).trim();if(keys.indexOf(k)<0)keys.push(k)}})});
+  function val(p,k){var out="—";(p.specs||[]).forEach(function(f){var i=f.indexOf(":");if(i>0&&f.slice(0,i).trim()===k)out=f.slice(i+1).trim()});return out}
+  var h='<div class="cmpScroll"><table class="cmpTable"><thead><tr><th></th>'
+   +ps.map(function(p){return '<th><img src="'+p.img+'" alt="'+esc(p.name)+'"><div class="cn"><a href="'+BASE+'product.html?id='+encodeURIComponent(p.id)+'">'+esc(p.name)+'</a></div><button type="button" class="rm" data-cmp-rm="'+p.id+'">شيل</button></th>'}).join("")
+   +'</tr></thead><tbody>'
+   +'<tr><th>السعر</th>'+ps.map(function(p){return '<td class="price">'+fmt(p.price)+' جنيه</td>'}).join("")+'</tr>'
+   +'<tr><th>المخزون</th>'+ps.map(function(p){return '<td>'+stockLine(p)+'</td>'}).join("")+'</tr>'
+   +'<tr><th>النوع</th>'+ps.map(function(p){return '<td>'+esc(p.cat||"—")+'</td>'}).join("")+'</tr>'
+   +keys.map(function(k){return '<tr><th>'+esc(k)+'</th>'+ps.map(function(p){return '<td>'+esc(val(p,k))+'</td>'}).join("")+'</tr>'}).join("")
+   +'<tr><th>الشراء</th>'+ps.map(function(p){return '<td>'+(isSoldOut(p)?'<a class="btn line" href="'+interestLink(p)+'" target="_blank" rel="noopener">سجّل اهتمامك</a>':'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>')+'</td>'}).join("")+'</tr>'
+   +'</tbody></table></div>';
+  box.innerHTML=h;
+}
+
 function initChrome(active){
   initTheme();
   document.addEventListener("click",function(e){
+    var cb=e.target.closest?e.target.closest("[data-cmp]"):null;
+    if(cb){e.preventDefault();cmpToggle(cb.getAttribute("data-cmp"));return}
+    var rm=e.target.closest?e.target.closest("[data-cmp-rm]"):null;
+    if(rm){e.preventDefault();var v=cmpGet(),i=v.indexOf(rm.getAttribute("data-cmp-rm"));if(i>-1){v.splice(i,1);cmpSet(v)}renderCmpBar();syncCmpBtns();if(document.body.getAttribute("data-page")==="compare")initCompare();return}
+    if(e.target.closest&&e.target.closest("[data-cmp-clear]")){cmpSet([]);renderCmpBar();syncCmpBtns();if(document.body.getAttribute("data-page")==="compare")initCompare();return}
     var b=e.target.closest?e.target.closest("[data-buy]"):null;if(!b)return;
     e.preventDefault();var id=b.getAttribute("data-buy"),p=prod(id);if(!p)return;
     cart[id]=(cart[id]||0)+1;cartSet(cart);syncCount();
     location.href=BASE+"checkout.html";
   });
   qsa("[data-nav]").forEach(function(a){if(a.getAttribute("data-nav")===active)a.classList.add("on")});
-  syncCount();fillStrip();
+  syncCount();fillStrip();renderCmpBar();syncCmpBtns();
   qsa("[data-cart-link]").forEach(function(a){a.setAttribute("href",BASE+"checkout.html")});
   qsa("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()});
 }
@@ -201,7 +256,7 @@ function initProduct(){
    +'<div class="pp">'+(p.alt?'<small>من </small>':'')+fmt(p.price)+' <small>جنيه</small></div>'
    +'<p class="stock">'+stockLine(p)+' — استيراد بحالة ممتازة</p>'
    +(out?'<div class="buyrow"><a class="btn interest" href="'+interestLink(p)+'" target="_blank" rel="noopener">سجّل اهتمامك</a></div>'
-      :'<div class="buyrow"><button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button><button class="btn buynow" type="button" data-buy="'+p.id+'">اشتري دلوقتي</button>'+(p.alt?'<button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'')+'</div>')
+      :'<div class="buyrow"><button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button><button class="btn buynow" type="button" data-buy="'+p.id+'">اشتري دلوقتي</button><button class="btn ghost cmpbtn" type="button" data-cmp="'+p.id+'">'+'أضف للمقارنة'+'</button>'+(p.alt?'<button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'')+'</div>')
    +'<div class="notice">الشحن بيتحسب حسب محافظتك في الدفع، والضمان: '+WARRANTY_TEXT+'.</div>'
    +'<h2 style="font-size:17px;margin:18px 0 6px">المواصفات</h2>'
    +(p.specs?'<table class="spectable"><tbody>'+p.specs.map(function(f){
@@ -505,5 +560,6 @@ document.addEventListener("DOMContentLoaded",function(){
     if(CK.step>1&&!count())CK.step=1;renderCK();
   }
   if(page==="track")initTrack();
+  if(page==="compare")initCompare();
   if(page==="policy")initPolicy();
 });

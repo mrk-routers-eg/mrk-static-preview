@@ -336,3 +336,25 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 .fTitle{font-size:17px;margin:14px 0 8px}
 .fStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.fStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* ===== مقارنة الموديلات ===== */
+.btn.ghost{background:var(--field);border:1px solid var(--line);color:var(--txt)}
+.btn.cmpbtn.on{border-color:var(--cyan);color:var(--cyan)}
+#cmpBar{position:fixed;bottom:0;right:0;left:0;z-index:60;background:rgba(6,26,38,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px);padding:8px 12px}
+#cmpBar .cmpIn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1100px;margin:0 auto;font-size:13px}
+#cmpBar .chip{display:inline-flex;align-items:center;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+#cmpBar .chip button{background:none;border:none;color:var(--dim);font-size:15px;cursor:pointer;line-height:1}
+#cmpBar .go2{margin-inline-start:auto;padding:7px 14px;font-size:13px}
+#cmpBar .lnk{background:none;border:none;color:var(--dim);cursor:pointer;font-family:inherit;font-size:12.5px;text-decoration:underline}
+.pageH{font-size:20px;margin:6px 0 14px}
+.cmpScroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.cmpTable{border-collapse:collapse;width:100%;min-width:520px}
+.cmpTable th,.cmpTable td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:13.5px;text-align:right;vertical-align:middle}
+.cmpTable thead th{background:rgba(53,214,255,.05)}
+.cmpTable thead th img{width:100%;max-width:120px;border-radius:10px;display:block;margin:0 auto 6px;background:#fff}
+.cmpTable .cn a{color:var(--txt);font-weight:800;text-decoration:none;font-size:13px}
+.cmpTable .rm{background:none;border:none;color:var(--dim);font-family:inherit;font-size:11.5px;text-decoration:underline;cursor:pointer;margin-top:4px}
+.cmpTable tbody th{color:var(--dim);font-weight:800;background:rgba(255,255,255,.02)}
+.cmpTable .price{color:var(--cyan);font-weight:900}
+body[data-page="compare"]{padding-bottom:70px}
+#cmpBar .go2{background:var(--cyan);color:var(--cyan-ink);border-radius:10px;font-weight:900;text-decoration:none;border:none}
