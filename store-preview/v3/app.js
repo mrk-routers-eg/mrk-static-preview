@@ -110,7 +110,7 @@ function renderCmpBar(){
   bar.style.display="";
   bar.innerHTML='<div class="cmpIn"><b>المقارنة ('+v.length+')</b>'
    +v.map(function(id){var p=prod(id);return '<span class="chip">'+esc(p.name)+' <button type="button" data-cmp-rm="'+id+'" aria-label="شيل من المقارنة">×</button></span>'}).join("")
-   +(document.body.getAttribute("data-page")==="compare"?"":'<a class="btn go2" href="'+BASE+'compare.html">قارن دلوقتي</a>')
+   +(document.body.getAttribute("data-page")==="compare"?"":'<a class="go2" style="width:auto;flex:0 0 auto;background:var(--cyan);color:var(--cyan-ink);border-radius:10px;font-weight:900;text-decoration:none;padding:8px 16px;margin-inline-start:auto" href="'+BASE+'compare.html">قارن دلوقتي</a>')
    +'<button type="button" class="lnk" data-cmp-clear>مسح</button></div>';
 }
 function initCompare(){
