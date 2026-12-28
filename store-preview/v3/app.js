@@ -524,6 +524,7 @@ function stepperHTML(status){
 }
 function initTrack(){
   var go=$("trGo");if(!go)return;
+  function showEpStatic(v){var e=$("epStatic");if(e)e.style.display=v?"":"none"}
   go.addEventListener("click",function(){
     var idd=dig(($("trId")||{}).value||""),id=idd?"MRK-"+idd:"";
     var ph=normPhone(($("trPhone")||{}).value||"");
@@ -531,7 +532,7 @@ function initTrack(){
     if(!/^MRK-[0-9]{1,6}$/.test(id)){res.innerHTML='<span class="err2">اكتب رقم الطلب صح (مثال: MRK-1001)</span>';return}
     if(!OKPHONE.test(ph)){res.innerHTML='<span class="err2">اكتب رقم الموبايل صح (١١ رقم)</span>';return}
     var TRACK_API=(typeof ORDER_API!=="undefined"&&ORDER_API)?ORDER_API:(typeof ORDER_STATUS_API!=="undefined"?ORDER_STATUS_API:"");
-    res.innerHTML="بنبحث...";
+    res.innerHTML="بنبحث...";showEpStatic(false);
     fetch(TRACK_API+"?action=status&id="+encodeURIComponent(id)+"&phone="+encodeURIComponent(ph))
     .then(function(r){return r.json()})
     .then(function(j){
@@ -541,11 +542,11 @@ function initTrack(){
         if(j.post||stageOf(j.status)>=4)h+='<div class="epbox"><div class="ephead">شحنتك مع البريد المصري</div>'
           +(bc?'<p>كود التتبع: <b dir="ltr" style="unicode-bidi:embed">'+esc(bc)+'</b></p>':'<p>استخدم كود التتبع اللي وصلك مننا على موقع البريد.</p>')
           +'<a class="btn wa epbtn" href="'+EP_TRACK+'" target="_blank" rel="noopener">تتبع شحنتك على موقع البريد</a></div>';
-        res.innerHTML=h;
-      }else if(j&&j.error==="rate"){res.innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>'}
-      else res.innerHTML='<span class="err2">مش لاقين طلب بالبيانات دي.<br>اتأكد من رقم الطلب ورقم الموبايل، أو كلمنا على واتساب.</span>';
+        res.innerHTML=h;showEpStatic(h.indexOf('class="epbox"')<0);
+      }else if(j&&j.error==="rate"){res.innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>';showEpStatic(true)}
+      else{res.innerHTML='<span class="err2">مش لاقين طلب بالبيانات دي.<br>اتأكد من رقم الطلب ورقم الموبايل، أو كلمنا على واتساب.</span>';showEpStatic(true)}
     })
-    .catch(function(){res.innerHTML='<span class="err2">حصلت مشكلة في الاتصال، جرب تاني.</span>'});
+    .catch(function(){res.innerHTML='<span class="err2">حصلت مشكلة في الاتصال، جرب تاني.</span>';showEpStatic(true)});
   });
 }
 
